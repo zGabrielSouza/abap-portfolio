@@ -19,6 +19,14 @@ Em um relatório SAP, uma data exata podia passar na validação mesmo quando ou
 
 A versão de portfólio inclui cinco cenários ABAP Unit, como a combinação de uma data exata com um limite aberto e a alternativa de filtrar por identificador. Os testes precisam ser executados em um ambiente SAP.
 
+## Estudo de caso — busca por grupos em tabelas internas ABAP
+
+[Ver a solução e os testes em ABAP](src/z_caso_perf_busca_binaria.abap)
+
+Em um relatório com consultas repetidas por grupo, a varredura de uma tabela standard sem uma chave adequada examinava linhas de outros grupos a cada busca. A solução ordena os itens uma vez, usa `BINARY SEARCH` para localizar o início do grupo e percorre apenas suas linhas. A ordenação estável preserva a ordem original dentro de cada grupo.
+
+O exemplo usa dados fictícios e inclui três cenários ABAP Unit: comparação com a varredura original, grupo inexistente e tabela vazia. A demonstração não inclui medições de tempo.
+
 ## Exemplo introdutório de derivação (PRCTR)
 
 [Demonstração em ABAP](src/z_demo_derivacao_prctr.abap) para um cenário fictício de faturamento. O relatório preserva um centro de lucro já informado, consulta uma regra por empresa e centro e, na ausência de regra, usa o padrão da empresa quando disponível.
